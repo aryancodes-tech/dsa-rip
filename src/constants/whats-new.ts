@@ -25,7 +25,7 @@ export const DSA_WHATS_NEW_CTA_CLASS =
   "cursor-pointer inline-flex h-11 w-full items-center justify-center rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 touch-manipulation";
 
 /**
- * Dialog shell — uses most of the viewport so the live Notes preview,
+ * Dialog shell - uses most of the viewport so the live Notes preview,
  * changelog, and Continue control fit without feeling clipped.
  */
 export const DSA_WHATS_NEW_DIALOG_CLASS =

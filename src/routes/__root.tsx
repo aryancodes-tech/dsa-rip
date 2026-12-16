@@ -30,6 +30,9 @@ import {
   DSA_OG_IMAGE_HEIGHT,
   DSA_OG_IMAGE_URL,
   DSA_OG_IMAGE_WIDTH,
+  DSA_CONTENT_LANGUAGE,
+  DSA_OG_LOCALE,
+  DSA_OG_LOCALE_ALTERNATE,
   DSA_SEO_DESCRIPTION,
   DSA_SEO_KEYWORDS,
   DSA_SEO_TITLE_SHORT,
@@ -129,8 +132,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "theme-color", content: DSA_THEME_COLOR },
       { name: "color-scheme", content: "light dark" },
+      { httpEquiv: "content-language", content: DSA_CONTENT_LANGUAGE },
       { property: "og:site_name", content: DSA_APP_NAME },
-      { property: "og:locale", content: "en_US" },
+      { property: "og:locale", content: DSA_OG_LOCALE },
+      { property: "og:locale:alternate", content: DSA_OG_LOCALE_ALTERNATE },
       { property: "og:type", content: "website" },
       { property: "og:url", content: DSA_CANONICAL_URL },
       { property: "og:title", content: DSA_SEO_TITLE_SHORT },
@@ -181,7 +186,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang={DSA_CONTENT_LANGUAGE}>
       <head>
         <HeadContent />
       </head>

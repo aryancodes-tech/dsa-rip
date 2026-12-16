@@ -21,7 +21,7 @@ export const DSA_LEETCODE_LINKS_PITCH =
 
 /** Short marketing line for SERP / social when space is tight. */
 export const DSA_LEETCODE_LINKS_PITCH_SHORT =
-  "A2Z sheet with LeetCode, GFG, and TUF links - right in the grid, not hidden.";
+  "Free A2Z DSA sheet (AtoZ) with LeetCode, GFG, and TUF links - right in the grid.";
 
 /** Public X/Twitter profile for feedback and contact. */
 export const CREATOR_TWITTER_URL = "https://x.com/aryancodes_tech";

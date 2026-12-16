@@ -1,13 +1,13 @@
 {
   "name": "dsa.rip",
   "short_name": "dsa.rip",
-  "description": "A2Z DSA sheet tracker with public LeetCode links - solved, revision, notes.",
+  "description": "Free A2Z DSA sheet (AtoZ) tracker with public LeetCode links - solved, revision, notes.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f5f0e8",
   "theme_color": "#f5f0e8",
-  "lang": "en",
+  "lang": "en-IN",
   "icons": [
     {
       "src": "/logos/dsa-rip-logo-splash.png",

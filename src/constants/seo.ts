@@ -17,6 +17,12 @@ import { SHEET, TOTAL, TOTAL_BY_DIFF } from "@/data/sheet";
 /** Canonical production origin (no trailing slash). Prefer www - apex redirects here. */
 export const DSA_SITE_ORIGIN = "https://www.dsa.rip";
 
+/** Canonical hostname (`www`). Apex `dsa.rip` must 308 here. */
+export const DSA_CANONICAL_HOST = "www.dsa.rip";
+
+/** Bare apex hostname that redirects permanently to {@link DSA_CANONICAL_HOST}. */
+export const DSA_APEX_HOST = "dsa.rip";
+
 /** Home / app path. */
 export const DSA_SITE_PATH = "/";
 
@@ -37,39 +43,55 @@ export const DSA_OG_IMAGE_WIDTH = 1200;
 export const DSA_OG_IMAGE_HEIGHT = 630;
 
 /** Short alt text for social preview images. */
-export const DSA_OG_IMAGE_ALT = `${DSA_PRODUCT_DISPLAY_NAME} - The A2Z sheet with every LeetCode, GFG, and TUF link in the grid`;
+export const DSA_OG_IMAGE_ALT = `${DSA_PRODUCT_DISPLAY_NAME} - Free A2Z DSA sheet with LeetCode, GFG, and TUF links in the grid`;
 
 /**
- * Primary SERP title (~50–60 chars). Keyword-led; brand at the end.
+ * Open Graph primary locale - India drives essentially all GSC clicks.
+ * Use underscore form required by the `og:locale` property.
+ */
+export const DSA_OG_LOCALE = "en_IN";
+
+/** Secondary OG locale for US/global English. */
+export const DSA_OG_LOCALE_ALTERNATE = "en_US";
+
+/** BCP 47 language tag for HTML / JSON-LD / PWA (India English). */
+export const DSA_CONTENT_LANGUAGE = "en-IN";
+
+/**
+ * Primary SERP title (~50–60 chars). Exact-match lead for top GSC queries
+ * (`a2z dsa sheet`, `atoz dsa sheet`); free + LeetCode for CTR at pos ~8–10.
  */
 export const DSA_SEO_TITLE =
-  "A2Z DSA Sheet with Public LeetCode Links | dsa.rip";
+  "A2Z DSA Sheet (AtoZ) with LeetCode Links | Free Tracker | dsa.rip";
 
 /** Fallback / root title when a child route does not override. */
-export const DSA_SEO_TITLE_SHORT = `${DSA_PRODUCT_DISPLAY_NAME} - A2Z sheet, public LeetCode links`;
+export const DSA_SEO_TITLE_SHORT =
+  "A2Z DSA Sheet with LeetCode Links | dsa.rip";
 
 /**
- * Meta description (~150–160 chars) with primary keywords + value prop + CTA.
+ * Meta description (~150–160 chars). Front-loads A2Z/AtoZ + free tracker;
+ * kept short enough for mobile SERP truncation.
  */
-export const DSA_SEO_DESCRIPTION = `${DSA_LEETCODE_LINKS_PITCH_SHORT} Track solved, revision & notes across ${TOTAL} problems. Free, local, no account.`;
+export const DSA_SEO_DESCRIPTION = `Free A2Z DSA sheet (AtoZ) tracker with public LeetCode, GFG & TUF links. Mark solved, revise & notes across ${TOTAL} problems - no account.`;
 
 /** Open Graph description (can be slightly shorter / punchier). */
-export const DSA_OG_DESCRIPTION = `${DSA_LEETCODE_LINKS_PITCH_SHORT} Mark solved, revise, take notes - progress stays in this browser.`;
+export const DSA_OG_DESCRIPTION = `Free A2Z / AtoZ DSA sheet tracker. LeetCode, GFG & TUF links in the grid - mark solved, revise, take notes locally.`;
 
 /** Comma-separated keywords meta (weak signal; still useful for Bing / some crawlers). */
 export const DSA_SEO_KEYWORDS = [
+  "a2z dsa sheet",
+  "atoz dsa sheet",
+  "a2zdsa",
+  "a2z sheet",
+  "dsa a2z",
+  "a2z dsa",
   "A2Z DSA sheet LeetCode links",
-  "Striver A2Z LeetCode",
-  "public LeetCode links A2Z",
-  "DSA tracker",
-  "A2Z DSA sheet",
+  "Striver A2Z sheet with LeetCode links",
   "Striver A2Z",
-  "DSA sheet progress",
-  "LeetCode tracker",
-  "data structures and algorithms",
+  "free A2Z DSA sheet tracker",
+  "DSA tracker India",
   "coding interview prep",
-  "revision tracker",
-  "local DSA progress",
+  "LeetCode tracker",
   "dsa.rip",
 ].join(", ");
 
@@ -81,20 +103,29 @@ export const DSA_APP_NAME = DSA_PRODUCT_DISPLAY_NAME;
 
 /** One-line app summary for web manifest / PWA install prompts. */
 export const DSA_APP_SHORT_DESCRIPTION =
-  "A2Z DSA sheet tracker with public LeetCode links - solved, revision, notes.";
+  "Free A2Z DSA sheet (AtoZ) tracker with public LeetCode links - solved, revision, notes.";
 
 /**
  * FAQ pairs for FAQPage JSON-LD and on-page AEO content.
- * Answers are written for AI Overviews / citation engines (plain, factual).
+ * Phrased to match top GSC query language (A2Z / AtoZ / Striver + LeetCode links).
  */
 export const DSA_SEO_FAQS: ReadonlyArray<{ question: string; answer: string }> = [
   {
-    question: "What is dsa.rip?",
-    answer: `${DSA_PRODUCT_DISPLAY_NAME} is a free, local-first tracker for the Striver A2Z DSA sheet. ${DSA_LEETCODE_LINKS_PITCH} You also mark problems solved, star them for revision, and save notes - all in your browser, with no account.`,
+    question: "What is the A2Z DSA sheet?",
+    answer: `The A2Z DSA sheet is a structured Striver roadmap of data-structures and algorithms problems for coding interview prep. ${DSA_PRODUCT_DISPLAY_NAME} hosts that sheet as a free tracker with ${TOTAL} problems and open practice links.`,
   },
   {
-    question: "Does dsa.rip show LeetCode links openly?",
-    answer: `Yes. ${DSA_LEETCODE_LINKS_PITCH} Where a problem has a LeetCode URL, you can open it in one click from the sheet grid.`,
+    question: "Is AtoZ DSA sheet the same as A2Z DSA sheet?",
+    answer:
+      "Yes. AtoZ, A2Z, and A2ZDSA are common spellings for the same Striver A-to-Z DSA sheet. On dsa.rip they all refer to the same free tracker.",
+  },
+  {
+    question: "Where can I find Striver A2Z sheet with LeetCode links?",
+    answer: `${DSA_PRODUCT_DISPLAY_NAME} is built for that. ${DSA_LEETCODE_LINKS_PITCH} Open a problem row and jump to LeetCode (plus GFG/TUF when available) without digging through hidden UI.`,
+  },
+  {
+    question: "What is dsa.rip?",
+    answer: `${DSA_PRODUCT_DISPLAY_NAME} is a free, local-first A2Z DSA sheet tracker. ${DSA_LEETCODE_LINKS_PITCH} Mark problems solved, star them for revision, and save notes in your browser - no account.`,
   },
   {
     question: "How many DSA problems are on the A2Z sheet in dsa.rip?",
@@ -106,14 +137,9 @@ export const DSA_SEO_FAQS: ReadonlyArray<{ question: string; answer: string }> =
       "No. Solved status, revision stars, and notes stay in this browser’s localStorage only. Nothing is uploaded; clearing site data or switching browsers resets progress unless you export it yourself.",
   },
   {
-    question: "Do I need an account to use the DSA sheet tracker?",
+    question: "Do I need an account to use the free A2Z DSA sheet tracker?",
     answer:
       "No account is required. Open dsa.rip and start tracking immediately. Your progress never leaves the device you are using.",
-  },
-  {
-    question: "What can I track on each DSA problem?",
-    answer:
-      "You can mark a problem solved, star it for revision, attach a personal note, and open linked practice resources such as LeetCode, articles, and YouTube explainers when available.",
   },
 ];
 
@@ -140,10 +166,14 @@ export function buildDsaWebApplicationJsonLd(): Record<string, unknown> {
     "@id": `${DSA_CANONICAL_URL}#app`,
     name: DSA_PRODUCT_DISPLAY_NAME,
     alternateName: [
-      "DSA rip",
+      "A2Z DSA sheet",
+      "AtoZ DSA sheet",
+      "A2ZDSA",
+      "A2Z sheet",
       "DSA A2Z Tracker",
-      "A2Z sheet with LeetCode, GFG, and TUF links",
-      "Local DSA sheet tracker",
+      "Striver A2Z sheet with LeetCode links",
+      "Free A2Z DSA sheet tracker",
+      "DSA rip",
     ],
     url: DSA_CANONICAL_URL,
     description: DSA_SEO_DESCRIPTION,
@@ -154,10 +184,23 @@ export function buildDsaWebApplicationJsonLd(): Record<string, unknown> {
     offers: {
       "@type": "Offer",
       price: "0",
-      priceCurrency: "USD",
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+    },
+    areaServed: {
+      "@type": "Country",
+      name: "India",
+    },
+    audience: {
+      "@type": "Audience",
+      geographicArea: {
+        "@type": "Country",
+        name: "India",
+      },
+      audienceType: "Software engineering and coding interview candidates",
     },
     featureList: [
-      "Striver A2Z DSA sheet progress tracking",
+      "Free Striver A2Z / AtoZ DSA sheet progress tracking",
       "Public LeetCode, GFG, and TUF links in always-on sheet columns",
       "Mark problems solved",
       "Revision starring",
@@ -179,7 +222,7 @@ export function buildDsaWebApplicationJsonLd(): Record<string, unknown> {
     },
     image: DSA_OG_IMAGE_URL,
     screenshot: DSA_OG_IMAGE_URL,
-    inLanguage: "en",
+    inLanguage: DSA_CONTENT_LANGUAGE,
     isAccessibleForFree: true,
     keywords: DSA_SEO_KEYWORDS,
   };

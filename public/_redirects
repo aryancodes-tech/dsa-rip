@@ -1,0 +1,5 @@
+# Cloudflare Pages / static host: collapse apex + http onto the canonical www HTTPS URL.
+# (Vercel also enforces this via vercel.json host redirects.)
+https://dsa.rip/*  https://www.dsa.rip/:splat  308
+http://dsa.rip/*   https://www.dsa.rip/:splat  308
+http://www.dsa.rip/*  https://www.dsa.rip/:splat  308

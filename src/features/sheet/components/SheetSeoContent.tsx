@@ -65,10 +65,12 @@ export function SheetSeoContent() {
           About {DSA_PRODUCT_DISPLAY_NAME}
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          {DSA_PRODUCT_DISPLAY_NAME} is a free Striver A2Z DSA sheet tracker for coding interview
-          prep. {DSA_LEETCODE_LINKS_PITCH} Mark problems solved, star them for revision, and save
-          notes across {TOTAL} problems ({TOTAL_BY_DIFF.Easy} Easy, {TOTAL_BY_DIFF.Medium} Medium,{" "}
-          {TOTAL_BY_DIFF.Hard} Hard). Progress stays in this browser; no account required.
+          {DSA_PRODUCT_DISPLAY_NAME} is a free A2Z DSA sheet tracker (also searched as AtoZ DSA
+          sheet / A2ZDSA) for Striver-style coding interview prep, especially popular with
+          learners in India. {DSA_LEETCODE_LINKS_PITCH} Mark problems solved, star them for
+          revision, and save notes across {TOTAL} problems ({TOTAL_BY_DIFF.Easy} Easy,{" "}
+          {TOTAL_BY_DIFF.Medium} Medium, {TOTAL_BY_DIFF.Hard} Hard). Progress stays in this
+          browser; no account required.
         </p>
 
         <h2 className="font-display mt-9 text-base font-semibold tracking-tight text-foreground sm:text-lg">

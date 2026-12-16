@@ -6,6 +6,7 @@ import {
 } from "./lib/client-abort";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { canonicalHostRedirectResponse } from "./lib/host-canonical";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -56,7 +57,7 @@ function isCatastrophicSsrErrorBody(body: string, responseStatus: number): boole
 
 // h3 swallows in-handler throws into a normal 500 Response with body
 // {"unhandled":true,"message":"HTTPError"} - try/catch alone never fires for those.
-// Client disconnects (ECONNRESET / aborted) look the same on the wire — filter those out.
+// Client disconnects (ECONNRESET / aborted) look the same on the wire - filter those out.
 async function normalizeCatastrophicSsrResponse(
   response: Response,
   request: Request,
@@ -82,6 +83,9 @@ async function normalizeCatastrophicSsrResponse(
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const hostRedirect = canonicalHostRedirectResponse(request.url);
+      if (hostRedirect !== null) return hostRedirect;
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response, request);

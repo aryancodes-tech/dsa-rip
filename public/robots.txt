@@ -1,4 +1,5 @@
 # dsa.rip - allow full crawl; sitemap for discovery
+# Canonical indexable origin: https://www.dsa.rip/ (apex + http redirect there)
 User-agent: *
 Allow: /
 

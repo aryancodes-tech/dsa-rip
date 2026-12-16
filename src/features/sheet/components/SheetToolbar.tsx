@@ -139,7 +139,8 @@ export function SheetToolbar({
                   {DSA_PRODUCT_DISPLAY_NAME}
                   <span className="sr-only">
                     {" "}
-                    - A2Z DSA sheet with public LeetCode links; track solved, revision, and notes
+                    - Free A2Z DSA sheet (AtoZ) tracker with public LeetCode links; track
+                    solved, revision, and notes
                   </span>
                 </h1>
                 <p className="mt-0.5 hidden text-sm leading-snug tabular-nums text-muted-foreground sm:block">
