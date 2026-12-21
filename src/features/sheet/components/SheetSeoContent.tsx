@@ -3,6 +3,8 @@
  * Visually secondary to the tracker; still present in the first HTML response.
  */
 
+import { Link } from "@tanstack/react-router";
+
 import {
   CREATOR_DISPLAY_NAME,
   CREATOR_FEEDBACK_LINK_LABEL,
@@ -71,6 +73,15 @@ export function SheetSeoContent() {
           revision, and save notes across {TOTAL} problems ({TOTAL_BY_DIFF.Easy} Easy,{" "}
           {TOTAL_BY_DIFF.Medium} Medium, {TOTAL_BY_DIFF.Hard} Hard). Progress stays in this
           browser; no account required.
+        </p>
+
+        <p className="mt-3 text-sm">
+          <Link
+            to="/blog"
+            className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
+          >
+            Compare DSA sheets and interview prep platforms
+          </Link>
         </p>
 
         <h2 className="font-display mt-9 text-base font-semibold tracking-tight text-foreground sm:text-lg">

@@ -4,6 +4,9 @@ User-agent: *
 Allow: /
 
 # AI / answer-engine crawlers (explicit allow for GEO/AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 
