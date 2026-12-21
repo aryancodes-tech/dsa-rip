@@ -1,5 +1,7 @@
 import type { RefObject } from "react";
+import { Link } from "@tanstack/react-router";
 import {
+  BookOpen,
   ChevronDown,
   Clock,
   FilterX,
@@ -154,7 +156,16 @@ export function SheetToolbar({
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Link
+              to="/blog"
+              aria-label="Blog: DSA sheet comparisons"
+              title="Blog: DSA sheet comparisons"
+              className={THEME_TRIGGER_CLASS}
+            >
+              <BookOpen className="size-3.5" aria-hidden />
+              <span className="hidden sm:inline">Blog</span>
+            </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button

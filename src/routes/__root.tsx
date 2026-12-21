@@ -17,14 +17,9 @@ import {
   LOGO_DSA_RIP_SPLASH_PATH,
   POPPINS_GOOGLE_FONTS_STYLESHEET_HREF,
 } from "@/constants/branding";
-import {
-  CREATOR_DISPLAY_NAME,
-  CREATOR_TWITTER_HANDLE,
-  CREATOR_TWITTER_URL,
-} from "@/constants/creator";
+import { CREATOR_TWITTER_HANDLE, CREATOR_TWITTER_URL } from "@/constants/creator";
 import {
   DSA_APP_NAME,
-  DSA_CANONICAL_URL,
   DSA_OG_DESCRIPTION,
   DSA_OG_IMAGE_ALT,
   DSA_OG_IMAGE_HEIGHT,
@@ -34,14 +29,9 @@ import {
   DSA_OG_LOCALE,
   DSA_OG_LOCALE_ALTERNATE,
   DSA_SEO_DESCRIPTION,
-  DSA_SEO_KEYWORDS,
   DSA_SEO_TITLE_SHORT,
   DSA_THEME_COLOR,
   DSA_TWITTER_SITE,
-  buildDsaBreadcrumbJsonLd,
-  buildDsaFaqPageJsonLd,
-  buildDsaTopicListJsonLd,
-  buildDsaWebApplicationJsonLd,
 } from "@/constants/seo";
 import {
   ERROR_PAGE_BODY,
@@ -83,9 +73,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          {ERROR_PAGE_TITLE}
-        </h1>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">{ERROR_PAGE_TITLE}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{ERROR_PAGE_BODY}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -122,9 +110,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: DSA_SEO_TITLE_SHORT },
       { name: "description", content: DSA_SEO_DESCRIPTION },
-      { name: "keywords", content: DSA_SEO_KEYWORDS },
-      { name: "author", content: CREATOR_DISPLAY_NAME },
-      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      {
+        name: "robots",
+        content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
       { name: "googlebot", content: "index, follow" },
       { name: "application-name", content: DSA_APP_NAME },
       { name: "apple-mobile-web-app-title", content: DSA_APP_NAME },
@@ -137,7 +126,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: DSA_OG_LOCALE },
       { property: "og:locale:alternate", content: DSA_OG_LOCALE_ALTERNATE },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: DSA_CANONICAL_URL },
       { property: "og:title", content: DSA_SEO_TITLE_SHORT },
       { property: "og:description", content: DSA_OG_DESCRIPTION },
       { property: "og:image", content: DSA_OG_IMAGE_URL },
@@ -153,13 +141,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:description", content: DSA_OG_DESCRIPTION },
       { name: "twitter:image", content: DSA_OG_IMAGE_URL },
       { name: "twitter:image:alt", content: DSA_OG_IMAGE_ALT },
-      { "script:ld+json": buildDsaWebApplicationJsonLd() },
-      { "script:ld+json": buildDsaFaqPageJsonLd() },
-      { "script:ld+json": buildDsaTopicListJsonLd() },
-      { "script:ld+json": buildDsaBreadcrumbJsonLd() },
     ],
     links: [
-      { rel: "canonical", href: DSA_CANONICAL_URL },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: "https://fonts.googleapis.com" },
