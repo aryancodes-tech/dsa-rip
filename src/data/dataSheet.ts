@@ -3178,6 +3178,13 @@ const DSA_SHEET: RawSheetStep[] = [
             gfgLink: "https://practice.geeksforgeeks.org/problems/number-of-provinces/1",
           },
           {
+            title: "Number of islands",
+            difficulty: "Medium",
+            lcLink: "https://leetcode.com/problems/number-of-islands/",
+            youtubeLink: "https://www.youtube.com/watch?v=muncqlKJrH0&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=8",
+            gfgLink: "https://practice.geeksforgeeks.org/problems/find-the-number-of-islands/1",
+          },
+          {
             title: "Rotten Oranges",
             difficulty: "Medium",
             lcLink: "https://leetcode.com/problems/rotting-oranges/",
@@ -3249,13 +3256,6 @@ const DSA_SHEET: RawSheetStep[] = [
             difficulty: "Hard",
             lcLink: "https://leetcode.com/problems/course-schedule-ii/discuss/293048/detecting-cycle-in-directed-graph-problem",
             gfgLink: "https://practice.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1",
-          },
-          {
-            title: "Number of islands",
-            difficulty: "Medium",
-            lcLink: "https://leetcode.com/problems/number-of-islands/",
-            youtubeLink: "https://www.youtube.com/watch?v=muncqlKJrH0&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=8",
-            gfgLink: "https://practice.geeksforgeeks.org/problems/find-the-number-of-islands/1",
           },
         ],
       },
