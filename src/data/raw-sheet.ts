@@ -16,7 +16,9 @@ export type RawProblem = {
   cnLink?: RawPlatformLink;
   ibLink?: RawPlatformLink;
   imageUrl?: string | null;
+  /** Optional article URL shown in the sheet Article column. */
   articleLink?: string | null;
+  /** Optional YouTube explainer shown in the sheet YouTube column. */
   youtubeLink?: string | null;
   /** takeUforward practice URL (`/practice/dsa/{slug}`), when known. */
   tufLink?: string | null;

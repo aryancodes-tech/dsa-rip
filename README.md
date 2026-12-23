@@ -63,7 +63,7 @@ Put feature UI under `src/features/`, not in route files.
 src/
   routes/index.tsx          Thin route: head metadata + SheetPage
   features/sheet/           Tracker UI (toolbar, grid, row, dialogs, search)
-  data/                     Sheet dataset + extra-link merge
+  data/                     Sheet dataset
   lib/                      Persistence (tracker-store, localStorage schema)
   constants/                Branding, theme, column layout, creator copy
   components/ui/            Shared primitives only
@@ -80,14 +80,10 @@ Problems are **not** fetched at runtime. They ship in the client bundle.
 | File | Role |
 | ---- | ---- |
 | `src/data/raw-sheet.ts` | Types for the raw JSON shape |
-| `src/data/dataSheet.ts` | Typed `RawSheetStep[]` (titles, difficulty, LC/GFG/CN links, pattern images) |
-| `src/data/extra-links.gen.ts` | **Generated** article + YouTube map. Do not edit by hand |
-| `src/data/problem-extra-links.ts` | Zod-validates the generated map and resolves links by coord/title |
+| `src/data/dataSheet.ts` | Typed `RawSheetStep[]` (titles, difficulty, platform links, YouTube, article, TUF, pattern images) |
 | `src/data/sheet.ts` | Adapter: raw rows → domain `Problem` / `Step` (`SHEET`, `ALL_PROBLEMS`) |
 
-When adding a problem: update `dataSheet.ts` to match `RawProblem`. Optional `articleLink` / `youtubeLink` can be inlined on the row, or they merge from `extra-links.gen.ts` at adapter time.
-
-`extra-links.gen.ts` is committed output. Changing its *shape* (not just values) will fail Zod parse on import - update `problem-extra-links.ts` and its tests together.
+When adding a problem: update `dataSheet.ts` to match `RawProblem`. Put `articleLink`, `youtubeLink`, and `tufLink` on the row itself. The adapter copies those fields through; it does not merge a second link map.
 
 Do **not** commit scrape tooling or raw archive JSON. `scripts/` and `scripts/raw/` are gitignored and vercel-ignored on purpose.
 
@@ -114,7 +110,7 @@ Tests live under `tests/`, not next to production modules. Vitest (`vitest.confi
 tests/
   unit/
     constants/     Column mask helpers
-    data/          Extra-link lookup + generated-map schema
+    data/          Sheet link adapter
     features/sheet Search / sheet-feature helpers
     lib/           localStorage encode/decode + legacy migration
 ```
